@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 // MARK: - 会员等级
-enum MembershipTier: Int, Codable, CaseIterable {
+enum MembershipTier: Int, Codable, CaseIterable, Identifiable {
     case none = 0
     case cat1 = 1  // 小猫
     case cat2 = 2  // 中猫
@@ -10,6 +10,8 @@ enum MembershipTier: Int, Codable, CaseIterable {
     case cat4 = 4  // 超级猫
     case cat5 = 5  // 终极猫
     case cat6 = 6  // 传说猫
+    
+    var id: Int { rawValue }
     
     var displayName: String {
         switch self {

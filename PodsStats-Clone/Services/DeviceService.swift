@@ -61,11 +61,11 @@ class DeviceService: ObservableObject {
                 productId: "sony-wh-1000xm5",
                 totalWearHours: 128.3,
                 todayWearMinutes: 45,
-                lastUsedDate: Calendar.current.date(byAdding: .day, value: -1, to: Date()),
+                lastUsedDate: Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date(),
                 batteryLevel: 60,
                 cardColorHex: "#1A1A1A",
                 isFavorite: false,
-                purchaseDate: Calendar.current.date(byAdding: .month, value: -3, to: Date()),
+                purchaseDate: Calendar.current.date(byAdding: .month, value: -3, to: Date()) ?? Date(),
                 price: 2999
             ),
             HeadphoneDevice(
@@ -92,11 +92,11 @@ class DeviceService: ObservableObject {
                 productId: "apple-airpods-max-1",
                 totalWearHours: 45.2,
                 todayWearMinutes: 0,
-                lastUsedDate: Calendar.current.date(byAdding: .day, value: -7, to: Date()),
+                lastUsedDate: Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date(),
                 batteryLevel: 30,
                 cardColorHex: "#E5E5EA",
                 isFavorite: false,
-                purchaseDate: Calendar.current.date(byAdding: .year, value: -1, to: Date()),
+                purchaseDate: Calendar.current.date(byAdding: .year, value: -1, to: Date()) ?? Date(),
                 price: 4399
             )
         ]
