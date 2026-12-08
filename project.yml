@@ -25,6 +25,13 @@ targets:
     platform: iOS
     sources:
       - path: PodsStats-Clone
+        excludes:
+          - "**/*.md"
+    resources:
+      - path: PodsStats-Clone/MembershipCats
+      - path: PodsStats-Clone/Fonts
+      - path: PodsStats-Clone/HeadphoneArtworkCatalog.json
+      - path: PodsStats-Clone/default.metallib
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.podsstatsclone.app

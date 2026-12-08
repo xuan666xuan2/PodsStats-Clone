@@ -13,8 +13,32 @@ class ProductService: ObservableObject {
     private let catalogURL = "https://raw.githubusercontent.com/podsstats/catalog/main/HeadphoneArtworkCatalog.json"
     
     private init() {
-        // 加载内置产品目录
-        products = HeadphoneProduct.builtInProducts
+        // 优先加载本地产品目录
+        if let localProducts = loadLocalCatalog() {
+            products = localProducts
+        } else {
+            // 降级到内置产品目录
+            products = HeadphoneProduct.builtInProducts
+        }
+    }
+    
+    // MARK: - 加载本地产品目录
+    
+    private func loadLocalCatalog() -> [HeadphoneProduct]? {
+        guard let url = Bundle.main.url(forResource: "HeadphoneArtworkCatalog", withExtension: "json") else {
+            return nil
+        }
+        
+        do {
+            let data = try Data(contentsOf: url)
+            let decoder = JSONDecoder()
+            let catalog = try decoder.decode(HeadphoneProductCatalog.self, from: data)
+            print("✅ 成功加载本地产品目录: \(catalog.products.count) 款耳机")
+            return catalog.products
+        } catch {
+            print("❌ 加载本地产品目录失败: \(error)")
+            return nil
+        }
     }
     
     // MARK: - 搜索产品
